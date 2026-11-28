@@ -1,12 +1,29 @@
 import React, { useState, useMemo } from 'react'
-import { useAdmin } from '@/context/admin-store'
-import { MasterDataItem, MasterDataCategory } from '@/types'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { clsx } from 'clsx'
+import {
+  useMasterData,
+  useMasterCategories,
+  useCreateMasterOption,
+  useUpdateMasterOption,
+  useToggleMasterOptionStatus,
+  useDeleteMasterOption,
+  useResetMasterData,
+  masterDataFormSchema,
+  type MasterDataFormData,
+  type MasterDataItem,
+  type MasterDataCategory,
+  type MasterDataCategoryMeta,
+} from '@/features/master-data'
 import { PageHeader } from '@/components/ui/page-header'
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card'
+import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Badge } from '@/components/ui/badge'
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { Skeleton } from '@/components/ui/skeleton'
+import { useToast } from '@/components/ui/toast'
 import {
   Dialog,
   DialogContent,
@@ -22,138 +39,99 @@ import {
   RotateCcw,
   Edit2,
   Trash2,
-  CheckCircle2,
-  Sparkles,
-  Sliders,
-  Layers,
-  Globe,
-  AlertCircle,
-  Shield,
   FileText,
+  AlertCircle,
+  Loader2,
+  RefreshCw,
 } from 'lucide-react'
 
-export interface CategoryMeta {
-  key: MasterDataCategory
-  label: string
-  singular: string
-  description: string
-  placeholderName: string
-  placeholderCode: string
-}
-
-export const CATEGORIES: CategoryMeta[] = [
-  {
-    key: 'amenities',
-    label: 'Amenities & Facilities',
-    singular: 'Amenity',
-    description: 'Gym facilities, floor equipment, and amenities displayed in filters and profiles.',
-    placeholderName: 'e.g. Steam & Sauna, Swimming Pool',
-    placeholderCode: 'e.g. steam_sauna, swimming_pool',
-  },
-  {
-    key: 'workout_types',
-    label: 'Workout Types',
-    singular: 'Workout Type',
-    description: 'Training disciplines, fitness classes, and specialized workout activities.',
-    placeholderName: 'e.g. CrossFit & HIIT, Powerlifting',
-    placeholderCode: 'e.g. crossfit_hiit, powerlifting',
-  },
-  {
-    key: 'plan_durations',
-    label: 'Plan Durations',
-    singular: 'Plan Duration',
-    description: 'Standard membership durations, packages, and special passes created by gyms.',
-    placeholderName: 'e.g. 1 Month Standard, 3 Months Quarterly',
-    placeholderCode: 'e.g. pass_1m, pass_3m',
-  },
-  {
-    key: 'localities',
-    label: 'Localities & Zones',
-    singular: 'Locality',
-    description: 'Operating micro-markets, zones, and neighborhood areas for gym discovery.',
-    placeholderName: 'e.g. Model Town, Sarabha Nagar',
-    placeholderCode: 'e.g. loc_model_town, loc_sarabha_nagar',
-  },
-  {
-    key: 'trainer_certs',
-    label: 'Trainer Certifications',
-    singular: 'Certification',
-    description: 'Recognized professional fitness credentials and coaching accreditations.',
-    placeholderName: 'e.g. ACE Personal Trainer, ACSM Certified',
-    placeholderCode: 'e.g. cert_ace, cert_acsm',
-  },
-  {
-    key: 'refund_reasons',
-    label: 'Refund Reasons',
-    singular: 'Refund Reason',
-    description: 'Standardized cancellation reasons available for member refund requests.',
-    placeholderName: 'e.g. Relocating, Medical condition',
-    placeholderCode: 'e.g. reason_relocation, reason_medical',
-  },
-  {
-    key: 'support_categories',
-    label: 'Support Categories',
-    singular: 'Support Category',
-    description: 'Inquiry and escalation classifications for member and gym partner tickets.',
-    placeholderName: 'e.g. Payment & UPI, QR Voucher Activation',
-    placeholderCode: 'e.g. cat_payment, cat_voucher',
-  },
-  {
-    key: 'kyc_documents',
-    label: 'KYC Document Types',
-    singular: 'KYC Document',
-    description: 'Compliance and identity proof documents required for partner verification.',
-    placeholderName: 'e.g. GST Certificate, Commercial Electricity Bill',
-    placeholderCode: 'e.g. doc_gst, doc_utility_bill',
-  },
-]
-
 export function MasterDataPage() {
-  const {
-    masterData,
-    addMasterItem,
-    updateMasterItem,
-    toggleMasterItemStatus,
-    deleteMasterItem,
-    resetMasterData,
-  } = useAdmin()
+  const { showToast } = useToast()
 
-  const [activeCategory, setActiveCategory] = useState<string>('amenities')
+  // Tab & Filter States - defaults to 'all' as shown in live admin panel
+  const [activeCategory, setActiveCategory] = useState<string>('all')
   const [searchQuery, setSearchQuery] = useState('')
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'inactive'>('all')
 
-  // Modals state
+  // TanStack Query Hooks - Pure Live API Layer (ZERO static/dummy fallbacks)
+  const {
+    data: masterDataResponse,
+    isLoading: isDataLoading,
+    isError: isDataError,
+    error: dataError,
+    refetch: refetchMasterData,
+  } = useMasterData()
+
+  const {
+    data: categoriesResponse,
+    isLoading: isCategoriesLoading,
+    refetch: refetchCategories,
+  } = useMasterCategories()
+
+  // TanStack Query Mutations - Real HTTP calls to backend endpoints
+  const createOptionMutation = useCreateMasterOption()
+  const updateOptionMutation = useUpdateMasterOption()
+  const toggleStatusMutation = useToggleMasterOptionStatus()
+  const deleteOptionMutation = useDeleteMasterOption()
+  const resetDefaultsMutation = useResetMasterData()
+
+  // Dialog & Modal States
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [editingItem, setEditingItem] = useState<MasterDataItem | null>(null)
   const [deleteConfirmItem, setDeleteConfirmItem] = useState<MasterDataItem | null>(null)
   const [resetConfirmOpen, setResetConfirmOpen] = useState(false)
 
-  // Simple Add/Edit Form State (NO Target Sub-Panels)
-  const [formCategory, setFormCategory] = useState<MasterDataCategory>('amenities')
-  const [formName, setFormName] = useState('')
-  const [formCode, setFormCode] = useState('')
-  const [formDescription, setFormDescription] = useState('')
-  const [formSortOrder, setFormSortOrder] = useState<number>(1)
-  const [formIsActive, setFormIsActive] = useState(true)
+  // React Hook Form with Zod validation (min, max, regex)
+  const {
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    formState: { errors, isSubmitting },
+  } = useForm<MasterDataFormData>({
+    resolver: zodResolver(masterDataFormSchema),
+    mode: 'onChange',
+    defaultValues: {
+      category: 'amenities',
+      name: '',
+      code: '',
+      description: '',
+      isActive: true,
+      sortOrder: 1,
+    },
+  })
 
-  // Current active category meta
-  const currentCategoryMeta = useMemo(() => {
-    return CATEGORIES.find((c) => c.key === activeCategory) || null
-  }, [activeCategory])
+  // Live master items directly from the backend API
+  const allItems: MasterDataItem[] = useMemo(() => {
+    return masterDataResponse?.data || []
+  }, [masterDataResponse?.data])
 
-  // Category counts
-  const counts = useMemo(() => {
-    const map: Record<string, number> = { all: masterData.length }
-    for (const cat of CATEGORIES) {
-      map[cat.key] = masterData.filter((m) => m.category === cat.key).length
+  // Live categories directly from GET /api/v1/master-data/categories
+  const liveCategories: MasterDataCategoryMeta[] = useMemo(() => {
+    return categoriesResponse?.data || []
+  }, [categoriesResponse?.data])
+
+  // Total count across all categories
+  const totalCount = useMemo(() => {
+    if (liveCategories.length > 0) {
+      return liveCategories.reduce((sum, c) => sum + (c.totalCount || 0), 0)
     }
-    return map
-  }, [masterData])
+    return allItems.length
+  }, [liveCategories, allItems.length])
 
-  // Filtered items based on active tab, search, and status filter
+  // Current active category metadata
+  const currentCategoryMeta = useMemo(() => {
+    if (activeCategory === 'all') return null
+    return liveCategories.find((c) => c.key === activeCategory) || null
+  }, [activeCategory, liveCategories])
+
+  // Current category singular label for action buttons
+  const currentSingularName = currentCategoryMeta?.singularLabel || 'Option'
+
+  // Filtered items based on active tab, search query, and status
   const filteredItems = useMemo(() => {
-    return masterData.filter((item) => {
-      // Category tab
+    return allItems.filter((item) => {
+      // Category tab filter
       if (activeCategory !== 'all' && item.category !== activeCategory) {
         return false
       }
@@ -161,7 +139,7 @@ export function MasterDataPage() {
       if (statusFilter === 'active' && !item.isActive) return false
       if (statusFilter === 'inactive' && item.isActive) return false
 
-      // Search query
+      // Search query filter (matches name, code, or description)
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase()
         const matchName = item.name.toLowerCase().includes(q)
@@ -171,76 +149,153 @@ export function MasterDataPage() {
       }
       return true
     })
-  }, [masterData, activeCategory, statusFilter, searchQuery])
-
-  // Auto-slugify code when name changes (if creating new)
-  const handleNameChange = (val: string) => {
-    setFormName(val)
-    if (!editingItem) {
-      const slug = val
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '_')
-        .replace(/^_+|_+$/g, '')
-      setFormCode(slug)
-    }
-  }
+  }, [allItems, activeCategory, statusFilter, searchQuery])
 
   // Open modal for adding option
   const openAddModal = (categoryOverride?: MasterDataCategory) => {
-    const targetCat = categoryOverride || (activeCategory !== 'all' ? (activeCategory as MasterDataCategory) : 'amenities')
+    const defaultCat: MasterDataCategory =
+      categoryOverride ||
+      (activeCategory !== 'all' ? (activeCategory as MasterDataCategory) : liveCategories[0]?.key || 'amenities')
     setEditingItem(null)
-    setFormCategory(targetCat)
-    setFormName('')
-    setFormCode('')
-    setFormDescription('')
-    setFormSortOrder(masterData.filter((m) => m.category === targetCat).length + 1)
-    setFormIsActive(true)
+    reset({
+      category: defaultCat,
+      name: '',
+      code: '',
+      description: '',
+      sortOrder: allItems.filter((m) => m.category === defaultCat).length + 1,
+      isActive: true,
+    })
     setIsModalOpen(true)
   }
 
   // Open modal for editing option
   const openEditModal = (item: MasterDataItem) => {
     setEditingItem(item)
-    setFormCategory(item.category)
-    setFormName(item.name)
-    setFormCode(item.code)
-    setFormDescription(item.description || '')
-    setFormSortOrder(item.sortOrder || 1)
-    setFormIsActive(item.isActive)
+    reset({
+      category: item.category,
+      name: item.name,
+      code: item.code,
+      description: item.description || '',
+      sortOrder: item.sortOrder || 1,
+      isActive: item.isActive,
+    })
     setIsModalOpen(true)
   }
 
-  // Save option (Create or Edit)
-  const handleSaveItem = (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!formName.trim() || !formCode.trim()) return
-
-    if (editingItem) {
-      updateMasterItem(editingItem.id, {
-        category: formCategory,
-        name: formName.trim(),
-        code: formCode.trim(),
-        description: formDescription.trim(),
-        sortOrder: Number(formSortOrder) || 1,
-        isActive: formIsActive,
-      })
-    } else {
-      addMasterItem({
-        category: formCategory,
-        name: formName.trim(),
-        code: formCode.trim(),
-        description: formDescription.trim(),
-        sortOrder: Number(formSortOrder) || masterData.length + 1,
-        isActive: formIsActive,
+  // Form submit handler with React Hook Form + Zod
+  const onFormSubmit = handleSubmit(async (data: MasterDataFormData) => {
+    try {
+      if (editingItem) {
+        await updateOptionMutation.mutateAsync({
+          id: editingItem.id,
+          input: {
+            category: data.category,
+            name: data.name,
+            code: data.code || editingItem.code,
+            description: data.description || '',
+            sortOrder: data.sortOrder,
+            isActive: data.isActive,
+          },
+        })
+        showToast({
+          type: 'success',
+          title: 'Option Updated',
+          message: `Master option "${data.name}" updated successfully via API.`,
+        })
+      } else {
+        await createOptionMutation.mutateAsync({
+          category: data.category,
+          name: data.name,
+          code: data.code || undefined,
+          description: data.description || '',
+          targetPanels: ['mobile', 'partner', 'admin', 'web'],
+          sortOrder: data.sortOrder,
+          isActive: data.isActive,
+        })
+        showToast({
+          type: 'success',
+          title: 'Option Created',
+          message: `Master option "${data.name}" created successfully via API.`,
+        })
+      }
+      setIsModalOpen(false)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to save master option.'
+      showToast({
+        type: 'error',
+        title: editingItem ? 'Update Failed' : 'Creation Failed',
+        message: msg,
       })
     }
-    setIsModalOpen(false)
+  })
+
+  // Toggle active status via PATCH /api/v1/master-data/:id/toggle
+  const handleToggleStatus = async (item: MasterDataItem) => {
+    try {
+      await toggleStatusMutation.mutateAsync(item.id)
+      showToast({
+        type: 'success',
+        title: 'Status Updated',
+        message: `"${item.name}" is now ${!item.isActive ? 'Active' : 'Inactive'}.`,
+      })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to update status on server.'
+      showToast({
+        type: 'error',
+        title: 'Update Failed',
+        message: msg,
+      })
+    }
   }
 
-  // Export CSV handler
+  // Delete option via DELETE /api/v1/master-data/:id
+  const handleDeleteItem = async () => {
+    if (!deleteConfirmItem) return
+    const target = deleteConfirmItem
+    try {
+      await deleteOptionMutation.mutateAsync({ id: target.id, force: true })
+      showToast({
+        type: 'success',
+        title: 'Option Deleted',
+        message: `Deleted "${target.name}" from ${target.category} on server.`,
+      })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to delete option from server.'
+      showToast({
+        type: 'error',
+        title: 'Deletion Failed',
+        message: msg,
+      })
+    } finally {
+      setDeleteConfirmItem(null)
+    }
+  }
+
+  // Reset defaults via POST /api/v1/master-data/reset
+  const handleResetDefaults = async () => {
+    try {
+      const res = await resetDefaultsMutation.mutateAsync()
+      showToast({
+        type: 'success',
+        title: 'Defaults Restored',
+        message: res.message || 'Restored all 62 canonical system master options across 8 categories.',
+      })
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to reset defaults on server.'
+      showToast({
+        type: 'error',
+        title: 'Reset Failed',
+        message: msg,
+      })
+    } finally {
+      setResetConfirmOpen(false)
+    }
+  }
+
+  // Export CSV handler (exports live API data)
   const handleExportCSV = () => {
     const headers = ['Category', 'Name', 'Code', 'Status', 'SortOrder', 'Description']
-    const rows = masterData.map((item) => [
+    const rows = allItems.map((item) => [
       item.category,
       `"${item.name.replace(/"/g, '""')}"`,
       item.code,
@@ -248,28 +303,26 @@ export function MasterDataPage() {
       item.sortOrder,
       `"${(item.description || '').replace(/"/g, '""')}"`,
     ])
-    const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
+    const csvContent =
+      'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n')
     const encodedUri = encodeURI(csvContent)
     const link = document.createElement('a')
     link.setAttribute('href', encodedUri)
-    link.setAttribute('download', `gymapp-master-data-${new Date().toISOString().slice(0, 10)}.csv`)
+    link.setAttribute('download', `gymapp-master-data-live-${new Date().toISOString().slice(0, 10)}.csv`)
     document.body.appendChild(link)
     link.click()
     link.remove()
   }
 
-  // Selected category singular name for the button
-  const currentSingularName = currentCategoryMeta ? currentCategoryMeta.singular : 'Option'
-
   return (
     <div className="space-y-6 font-roboto">
-      {/* Top Header: Title + Global Actions (NO STATS CARDS) */}
+      {/* Top Header: Title + Global Actions */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-text tracking-tight">Master Data</h1>
-          <p className="text-sm text-textMuted mt-0.5">
-            Manage reference data and dropdown options across the platform.
-          </p>
+          <PageHeader
+            title="Master Data"
+            description="Manage reference data and dropdown options across the platform."
+          />
         </div>
 
         <div className="flex items-center gap-2 flex-wrap">
@@ -277,8 +330,9 @@ export function MasterDataPage() {
             variant="outline"
             size="sm"
             onClick={handleExportCSV}
+            disabled={allItems.length === 0}
             className="flex items-center gap-1.5 text-xs"
-            title="Download full master data CSV"
+            title="Download live master data CSV from backend"
           >
             <Download className="h-4 w-4" />
             Export CSV
@@ -288,10 +342,15 @@ export function MasterDataPage() {
             variant="outline"
             size="sm"
             onClick={() => setResetConfirmOpen(true)}
+            disabled={resetDefaultsMutation.isPending}
             className="flex items-center gap-1.5 text-xs text-textMuted hover:text-danger"
-            title="Restore canonical defaults"
+            title="Restore canonical defaults via API"
           >
-            <RotateCcw className="h-4 w-4" />
+            {resetDefaultsMutation.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <RotateCcw className="h-4 w-4" />
+            )}
             Reset Defaults
           </Button>
 
@@ -306,20 +365,56 @@ export function MasterDataPage() {
         </div>
       </div>
 
-      {/* Main Category Tabs */}
+      {/* Backend API Error Banner */}
+      {isDataError && (
+        <div className="p-4 rounded-card bg-dangerBg border border-dangerText/20 text-dangerText text-xs flex items-center justify-between shadow-subtle">
+          <div className="flex items-center gap-2.5">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-medium text-sm">Failed to connect to backend Master Data API</p>
+              <p className="text-xs text-dangerText/80 mt-0.5">
+                {dataError?.message || 'The server could not be reached. No dummy data is being displayed.'}
+              </p>
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              void refetchMasterData()
+              void refetchCategories()
+            }}
+            className="h-8 px-3 text-xs flex items-center gap-1.5 border-dangerText/30 bg-surface text-dangerText hover:bg-dangerText/10"
+          >
+            <RefreshCw className="h-3.5 w-3.5" />
+            Retry
+          </Button>
+        </div>
+      )}
+
+      {/* Main Category Tabs - dynamically built from GET /api/v1/master-data/categories */}
       <Tabs value={activeCategory} onValueChange={setActiveCategory}>
         <TabsList className="flex items-center gap-2 sm:gap-4 border-b border-border bg-transparent p-0 overflow-x-auto no-scrollbar scrollbar-none w-full select-none">
           <TabsTrigger value="all" className="whitespace-nowrap text-sm">
-            All Options ({counts.all})
+            All Options ({totalCount})
           </TabsTrigger>
-          {CATEGORIES.map((cat) => (
-            <TabsTrigger key={cat.key} value={cat.key} className="whitespace-nowrap text-sm">
-              {cat.label} ({counts[cat.key] || 0})
-            </TabsTrigger>
-          ))}
+
+          {isCategoriesLoading && liveCategories.length === 0 ? (
+            Array.from({ length: 6 }).map((_, i) => (
+              <div key={`tab-skel-${i}`} className="py-2 px-3">
+                <Skeleton className="h-5 w-24 rounded-full" />
+              </div>
+            ))
+          ) : (
+            liveCategories.map((cat) => (
+              <TabsTrigger key={cat.key} value={cat.key} className="whitespace-nowrap text-sm">
+                {cat.label} ({cat.totalCount})
+              </TabsTrigger>
+            ))
+          )}
         </TabsList>
 
-        {/* Unified Tab Content for Active Category */}
+        {/* Tab Content Panel */}
         <div className="mt-4 space-y-4">
           {/* Category Panel Header & Controls */}
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 p-4 rounded-card bg-surface border border-border">
@@ -329,12 +424,11 @@ export function MasterDataPage() {
               </h2>
               <p className="text-xs text-textMuted mt-0.5">
                 {currentCategoryMeta
-                  ? currentCategoryMeta.description
+                  ? currentCategoryMeta.description || 'Live dropdown configuration options for this category.'
                   : 'Review and manage all system dropdown values and classifications.'}
               </p>
             </div>
 
-            {/* SEPARATE BUTTON IN MASTER DATA PANEL */}
             <div className="flex items-center gap-2 shrink-0">
               <Button
                 onClick={() => openAddModal(currentCategoryMeta ? currentCategoryMeta.key : undefined)}
@@ -373,7 +467,7 @@ export function MasterDataPage() {
               <span className="text-xs text-textMuted whitespace-nowrap">Status:</span>
               <select
                 value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value as any)}
+                onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'inactive')}
                 className="h-9 px-3 rounded-control border border-border bg-surface text-xs text-text focus:outline-none focus:ring-1 focus:ring-primary min-w-[130px]"
               >
                 <option value="all">All Status</option>
@@ -383,7 +477,7 @@ export function MasterDataPage() {
             </div>
           </div>
 
-          {/* Clean Data Table */}
+          {/* Live Data Table */}
           <Card className="bg-surface border-border overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
@@ -398,19 +492,50 @@ export function MasterDataPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {filteredItems.length === 0 ? (
+                  {isDataLoading && allItems.length === 0 ? (
+                    // Skeleton Loading state
+                    Array.from({ length: 6 }).map((_, i) => (
+                      <tr key={`skeleton-${i}`} className="animate-pulse">
+                        <td className="py-3 px-4 text-center">
+                          <Skeleton className="h-4 w-6 mx-auto rounded" />
+                        </td>
+                        <td className="py-3 px-4">
+                          <Skeleton className="h-4 w-40 rounded mb-1" />
+                          <Skeleton className="h-3 w-24 rounded" />
+                        </td>
+                        <td className="py-3 px-4">
+                          <Skeleton className="h-5 w-28 rounded-full" />
+                        </td>
+                        <td className="py-3 px-4">
+                          <Skeleton className="h-4 w-64 rounded" />
+                        </td>
+                        <td className="py-3 px-4 text-center">
+                          <Skeleton className="h-5 w-16 mx-auto rounded-full" />
+                        </td>
+                        <td className="py-3 px-4 text-right">
+                          <Skeleton className="h-7 w-20 ml-auto rounded" />
+                        </td>
+                      </tr>
+                    ))
+                  ) : filteredItems.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-12 text-center text-textMuted">
                         <FileText className="h-8 w-8 mx-auto text-textSubtle mb-2 opacity-50" />
-                        <p className="font-medium text-sm">No options match your criteria.</p>
+                        <p className="font-medium text-sm">
+                          {isDataError
+                            ? 'Unable to load options due to network error.'
+                            : 'No master data options found.'}
+                        </p>
                         <p className="text-xs text-textSubtle mt-1">
-                          Try adjusting search terms or status filter.
+                          {isDataError
+                            ? 'Please click Retry above to reconnect to the API.'
+                            : 'Click "+ Add Option" above to create an entry in the backend.'}
                         </p>
                       </td>
                     </tr>
                   ) : (
                     filteredItems.map((item, idx) => {
-                      const catMeta = CATEGORIES.find((c) => c.key === item.category)
+                      const catMeta = liveCategories.find((c) => c.key === item.category)
                       return (
                         <tr
                           key={item.id}
@@ -431,7 +556,7 @@ export function MasterDataPage() {
                           </td>
                           <td className="py-3 px-4">
                             <Badge variant="blue" className="text-xs whitespace-nowrap">
-                              {catMeta ? catMeta.label : item.category}
+                              {catMeta?.label || item.category}
                             </Badge>
                           </td>
                           <td className="py-3 px-4">
@@ -447,7 +572,8 @@ export function MasterDataPage() {
                           <td className="py-3 px-4 text-center">
                             <button
                               type="button"
-                              onClick={() => toggleMasterItemStatus(item.id)}
+                              onClick={() => void handleToggleStatus(item)}
+                              disabled={toggleStatusMutation.isPending}
                               className="cursor-pointer focus:outline-none"
                               title={item.isActive ? 'Click to disable' : 'Click to enable'}
                             >
@@ -488,14 +614,19 @@ export function MasterDataPage() {
             </div>
 
             <div className="p-3 border-t border-border bg-background/50 flex items-center justify-between text-xs text-textMuted">
-              <span>Showing {filteredItems.length} options</span>
-              <span>Click any status badge to instantly toggle availability</span>
+              <span>
+                Showing {filteredItems.length} of {allItems.length} options
+                {isDataLoading && (
+                  <span className="ml-2 text-primary font-medium">(Updating from API...)</span>
+                )}
+              </span>
+              <span>Live API synchronization active</span>
             </div>
           </Card>
         </div>
       </Tabs>
 
-      {/* SIMPLE ADD / EDIT MASTER OPTION MODAL (NO TARGET SUB-PANELS) */}
+      {/* Add / Edit Master Option Modal with React Hook Form + Zod Validation */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="max-w-md bg-surface font-roboto">
           <DialogHeader>
@@ -507,75 +638,111 @@ export function MasterDataPage() {
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handleSaveItem} className="space-y-4 pt-2">
-            {/* Category */}
+          <form onSubmit={onFormSubmit} className="space-y-4 pt-2">
+            <input type="hidden" {...register('sortOrder', { valueAsNumber: true })} />
+            {/* Category Select */}
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-text">Category</label>
+              <label
+                className={clsx(
+                  'block text-xs font-medium',
+                  errors.category ? 'text-red-600' : 'text-text'
+                )}
+              >
+                Category
+              </label>
               <select
-                value={formCategory}
-                onChange={(e) => setFormCategory(e.target.value as MasterDataCategory)}
-                className="w-full h-9 rounded-control border border-border bg-background px-3 text-sm text-text focus:outline-none focus:ring-1 focus:ring-primary"
+                {...register('category')}
+                className={clsx(
+                  'w-full h-9 rounded-control border px-3 text-sm text-text focus:outline-none transition-colors',
+                  errors.category
+                    ? 'border-red-500 bg-red-50/20 focus:ring-2 focus:ring-red-500/20'
+                    : 'border-border bg-background focus:ring-1 focus:ring-primary'
+                )}
                 disabled={Boolean(editingItem)}
               >
-                {CATEGORIES.map((cat) => (
+                {liveCategories.map((cat) => (
                   <option key={cat.key} value={cat.key}>
                     {cat.label}
                   </option>
                 ))}
               </select>
+              {errors.category && (
+                <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1.5 font-medium">
+                  <AlertCircle className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                  {errors.category.message}
+                </p>
+              )}
             </div>
 
-            {/* Option Label / Name */}
+            {/* Unique ID Badge (shown when editing existing option) */}
+            {editingItem && (
+              <div className="flex items-center justify-between text-[11px] text-textSubtle bg-background/50 px-3 py-2 rounded border border-border">
+                <span>Unique ID: <strong className="font-mono text-text">{editingItem.id}</strong></span>
+                {editingItem.code && (
+                  <span>Code: <strong className="font-mono text-text">{editingItem.code}</strong></span>
+                )}
+              </div>
+            )}
+
+            {/* Option Label / Name (min 2, max 60, regex) */}
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-text">Option Label / Name</label>
+              <label
+                className={clsx(
+                  'block text-xs font-medium',
+                  errors.name ? 'text-red-600' : 'text-text'
+                )}
+              >
+                Option Label / Name
+              </label>
               <Input
+                {...register('name')}
                 type="text"
-                placeholder={
-                  CATEGORIES.find((c) => c.key === formCategory)?.placeholderName || 'e.g. Option Name'
-                }
-                value={formName}
-                onChange={(e) => handleNameChange(e.target.value)}
-                required
+                error={Boolean(errors.name)}
+                placeholder="e.g. Option Name"
                 autoFocus
               />
+              {errors.name ? (
+                <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1.5 font-medium">
+                  <AlertCircle className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                  {errors.name.message}
+                </p>
+              ) : (
+                <span className="text-[11px] text-textSubtle block">
+                  Between 2 and 60 characters. Must start with a letter or number.
+                </span>
+              )}
             </div>
 
-            {/* System Code / Key */}
+            {/* Description (Optional, max 300 chars) */}
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-text">System Code / Slug (Unique)</label>
+              <label
+                className={clsx(
+                  'block text-xs font-medium',
+                  errors.description ? 'text-red-600' : 'text-text'
+                )}
+              >
+                Description (Optional)
+              </label>
               <Input
+                {...register('description')}
                 type="text"
-                placeholder={
-                  CATEGORIES.find((c) => c.key === formCategory)?.placeholderCode || 'e.g. option_code'
-                }
-                value={formCode}
-                onChange={(e) => setFormCode(e.target.value)}
-                required
-                className="font-mono text-xs"
+                error={Boolean(errors.description)}
+                placeholder="Short explanation or helper text (max 300 characters)..."
               />
-              <span className="text-[11px] text-textSubtle block">
-                Unique identifier stored in the database.
-              </span>
-            </div>
-
-            {/* Description (Optional) */}
-            <div className="space-y-1">
-              <label className="block text-xs font-medium text-text">Description (Optional)</label>
-              <Input
-                type="text"
-                placeholder="Short explanation or helper text..."
-                value={formDescription}
-                onChange={(e) => setFormDescription(e.target.value)}
-              />
+              {errors.description && (
+                <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1.5 font-medium">
+                  <AlertCircle className="h-3.5 w-3.5 text-red-600 shrink-0" />
+                  {errors.description.message}
+                </p>
+              )}
             </div>
 
             {/* Status Checkbox */}
             <div className="pt-1">
               <label className="flex items-center gap-2 text-xs font-medium text-text cursor-pointer select-none">
                 <input
+                  {...register('isActive')}
                   type="checkbox"
-                  checked={formIsActive}
-                  onChange={(e) => setFormIsActive(e.target.checked)}
                   className="h-4 w-4 rounded-control border-border text-primary focus:ring-primary"
                 />
                 <span>Active and available in dropdowns</span>
@@ -591,7 +758,15 @@ export function MasterDataPage() {
               >
                 Cancel
               </Button>
-              <Button type="submit" size="sm" className="bg-primary text-white">
+              <Button
+                type="submit"
+                size="sm"
+                disabled={createOptionMutation.isPending || updateOptionMutation.isPending || isSubmitting}
+                className="bg-primary text-white flex items-center gap-1.5"
+              >
+                {(createOptionMutation.isPending || updateOptionMutation.isPending || isSubmitting) && (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                )}
                 {editingItem ? 'Save Changes' : 'Create Option'}
               </Button>
             </DialogFooter>
@@ -599,7 +774,7 @@ export function MasterDataPage() {
         </DialogContent>
       </Dialog>
 
-      {/* CONFIRM DELETE DIALOG */}
+      {/* Confirm Delete Dialog */}
       <Dialog
         open={Boolean(deleteConfirmItem)}
         onOpenChange={(open) => !open && setDeleteConfirmItem(null)}
@@ -613,7 +788,7 @@ export function MasterDataPage() {
             </DialogDescription>
           </DialogHeader>
           <div className="p-3 rounded-control bg-warningBg text-warningText text-xs font-normal">
-            This option will be removed from future dropdown selections. Existing records with this identifier will remain intact.
+            This option will be deleted from the database. Existing records referencing this identifier will remain intact.
           </div>
           <DialogFooter className="pt-2">
             <Button
@@ -626,27 +801,24 @@ export function MasterDataPage() {
             <Button
               variant="outline"
               size="sm"
-              onClick={() => {
-                if (deleteConfirmItem) {
-                  deleteMasterItem(deleteConfirmItem.id)
-                  setDeleteConfirmItem(null)
-                }
-              }}
-              className="text-danger hover:bg-danger/10 border-danger/30"
+              disabled={deleteOptionMutation.isPending}
+              onClick={() => void handleDeleteItem()}
+              className="text-danger hover:bg-danger/10 border-danger/30 flex items-center gap-1.5"
             >
+              {deleteOptionMutation.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               Delete Option
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
-      {/* CONFIRM RESET DEFAULTS DIALOG */}
+      {/* Confirm Reset Defaults Dialog */}
       <Dialog open={resetConfirmOpen} onOpenChange={setResetConfirmOpen}>
         <DialogContent className="max-w-md bg-surface font-roboto">
           <DialogHeader>
             <DialogTitle>Reset Master Data to Defaults?</DialogTitle>
             <DialogDescription>
-              This will reload the initial reference set of options across all categories.
+              This will restore all 62 canonical system options across 8 categories via the platform API.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter className="pt-2">
@@ -659,12 +831,11 @@ export function MasterDataPage() {
             </Button>
             <Button
               size="sm"
-              onClick={() => {
-                resetMasterData()
-                setResetConfirmOpen(false)
-              }}
-              className="bg-primary text-white"
+              disabled={resetDefaultsMutation.isPending}
+              onClick={() => void handleResetDefaults()}
+              className="bg-primary text-white flex items-center gap-1.5"
             >
+              {resetDefaultsMutation.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               Reset to Defaults
             </Button>
           </DialogFooter>

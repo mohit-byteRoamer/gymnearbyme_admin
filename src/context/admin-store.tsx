@@ -33,7 +33,6 @@ import {
   INITIAL_BROADCASTS,
   INITIAL_SETTINGS,
   INITIAL_AUDIT_LOGS,
-  INITIAL_MASTER_DATA,
   INITIAL_CONTENT_DOCUMENTS,
 } from '@/data/mock-data'
 import { adminLogin as adminLoginApi, refreshTokens as refreshTokensApi } from '@/features/auth'
@@ -233,7 +232,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     loadFromStorage<AuditLog[]>(STORAGE_KEYS.AUDIT, [])
   )
   const [masterData, setMasterData] = useState<MasterDataItem[]>(() =>
-    loadFromStorage<MasterDataItem[]>(STORAGE_KEYS.MASTER_DATA, INITIAL_MASTER_DATA)
+    loadFromStorage<MasterDataItem[]>(STORAGE_KEYS.MASTER_DATA, [])
   )
   const [contentDocuments, setContentDocuments] = useState<ContentDocument[]>(() =>
     loadFromStorage<ContentDocument[]>(STORAGE_KEYS.CONTENT_DOCUMENTS, INITIAL_CONTENT_DOCUMENTS)
@@ -1192,16 +1191,21 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   }
 
   const resetMasterData = () => {
-    setMasterData(INITIAL_MASTER_DATA)
-    localStorage.setItem(STORAGE_KEYS.MASTER_DATA, JSON.stringify(INITIAL_MASTER_DATA))
+    resetMasterDataApi()
+      .then(() => fetchMasterDataApi())
+      .then((items) => {
+        if (Array.isArray(items)) {
+          setMasterData(items)
+          localStorage.setItem(STORAGE_KEYS.MASTER_DATA, JSON.stringify(items))
+        }
+      })
+      .catch(() => {})
     logAudit(
       'MASTER_DATA_RESET',
       'MasterData',
       'all',
-      'Restored master reference data to system canonical defaults'
+      'Restored master reference data to system canonical defaults via API'
     )
-    // Synchronize to backend API
-    resetMasterDataApi().catch(() => {})
   }
 
   // Content & Legal Documents Actions
@@ -1313,7 +1317,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     setBroadcasts([])
     setSettings(INITIAL_SETTINGS)
     setAuditLogs([])
-    setMasterData(INITIAL_MASTER_DATA)
+    setMasterData([])
     setContentDocuments(INITIAL_CONTENT_DOCUMENTS)
     localStorage.clear()
     alert('Dashboard data reset: all dummy/testing items cleared!')

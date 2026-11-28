@@ -25,7 +25,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
               'w-full min-h-[40px] max-md:min-h-[44px] px-3 py-2 text-sm font-roboto font-normal text-text bg-surface border rounded-control transition-colors placeholder:text-textSubtle',
               'focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent',
               'disabled:bg-background disabled:text-textSubtle disabled:cursor-not-allowed',
-              error ? 'border-dangerText focus:ring-dangerText' : 'border-border',
+              error ? 'border-red-500 focus:border-red-500 focus:ring-2 focus:ring-red-500/20 bg-red-50/20' : 'border-border',
               leftIcon ? 'pl-9' : '',
               rightIcon ? 'pr-9' : '',
               className

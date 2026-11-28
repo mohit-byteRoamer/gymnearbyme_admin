@@ -24,6 +24,7 @@ export const tailwindPreset = {
         successBg: colors.successBg,
         warningText: colors.warningText,
         warningBg: colors.warningBg,
+        danger: colors.dangerText,
         dangerText: colors.dangerText,
         dangerBg: colors.dangerBg,
         featuredText: colors.featuredText,
