@@ -1,0 +1,1213 @@
+[
+  {
+    "id": "md-am-1",
+    "category": "amenities",
+    "name": "Air conditioned",
+    "code": "air_conditioned",
+    "description": "Fully climate-controlled workout areas with central ventilation.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Wind",
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-2",
+    "category": "amenities",
+    "name": "Cardio arena",
+    "code": "cardio_arena",
+    "description": "Treadmills, elliptical trainers, rowing machines, and stair climbers.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Activity",
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-3",
+    "category": "amenities",
+    "name": "Free weights & dumbbells",
+    "code": "free_weights",
+    "description": "Full dumbbell racks up to 50kg, Olympic barbells, and squat cages.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Dumbbell",
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-4",
+    "category": "amenities",
+    "name": "Locker rooms & showers",
+    "code": "lockers_showers",
+    "description": "Private lockers, hot/cold showers, and hygienic changing spaces.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Lock",
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-5",
+    "category": "amenities",
+    "name": "Free parking space",
+    "code": "free_parking",
+    "description": "Dedicated on-premise two-wheeler and four-wheeler parking.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Car",
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-6",
+    "category": "amenities",
+    "name": "Steam & sauna bath",
+    "code": "steam_sauna",
+    "description": "Rejuvenating steam room and dry Finnish sauna facilities.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Flame",
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-7",
+    "category": "amenities",
+    "name": "Swimming pool",
+    "code": "swimming_pool",
+    "description": "Clean temperature-monitored lap pool with certified lifeguards.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Waves",
+    "sortOrder": 7,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-8",
+    "category": "amenities",
+    "name": "Certified personal trainers",
+    "code": "certified_trainers",
+    "description": "On-floor fitness coaches for form guidance, spots, and PT plans.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Award",
+    "sortOrder": 8,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-9",
+    "category": "amenities",
+    "name": "Sports nutritionist",
+    "code": "nutritionist",
+    "description": "Certified clinical and sports dieticians for tailored diet plans.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Apple",
+    "sortOrder": 9,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-10",
+    "category": "amenities",
+    "name": "Juice bar & healthy cafe",
+    "code": "juice_bar",
+    "description": "Fresh protein shakes, cold-pressed juices, and post-workout snacks.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Coffee",
+    "sortOrder": 10,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-11",
+    "category": "amenities",
+    "name": "High-speed Wi-Fi lounge",
+    "code": "wifi_lounge",
+    "description": "High-speed broadband Wi-Fi across all training zones.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Wifi",
+    "sortOrder": 11,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-12",
+    "category": "amenities",
+    "name": "Women-only dedicated zone",
+    "code": "women_only_zone",
+    "description": "Exclusive, private training floor designated for female members.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Heart",
+    "sortOrder": 12,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-am-13",
+    "category": "amenities",
+    "name": "Open 24/7 access",
+    "code": "open_24_7",
+    "description": "Round-the-clock gym access with biometric security.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Clock",
+    "sortOrder": 13,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-1",
+    "category": "workout_types",
+    "name": "Strength Training & Bodybuilding",
+    "code": "strength_training",
+    "description": "Hypertrophy, resistance equipment, plate-loaded machines, and free weights.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Zap",
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-2",
+    "category": "workout_types",
+    "name": "CrossFit & HIIT Functional Fitness",
+    "code": "crossfit_hiit",
+    "description": "High-intensity interval training, tire flips, kettlebells, and functional rigs.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Flame",
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-3",
+    "category": "workout_types",
+    "name": "Yoga & Mindfulness Meditation",
+    "code": "yoga_meditation",
+    "description": "Hatha, Vinyasa, Ashtanga yoga, breathwork, and guided meditation.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Smile",
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-4",
+    "category": "workout_types",
+    "name": "Zumba & Aerobics Dance Fitness",
+    "code": "zumba_aerobics",
+    "description": "Rhythmic aerobic dance classes with high-energy choreographies.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Music",
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-5",
+    "category": "workout_types",
+    "name": "Pilates & Core Conditioning",
+    "code": "pilates_core",
+    "description": "Mat and reformer pilates concentrating on core stability and posture.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Sparkles",
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-6",
+    "category": "workout_types",
+    "name": "Boxing & MMA Combat Training",
+    "code": "boxing_mma",
+    "description": "Heavy bags, sparring ring, speed bags, kickboxing, and Brazilian Jiu-Jitsu.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Shield",
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-7",
+    "category": "workout_types",
+    "name": "Calisthenics & Bodyweight Athletics",
+    "code": "calisthenics",
+    "description": "Gymnastic rings, parallel bars, pull-up towers, and progressive bodyweight skills.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Target",
+    "sortOrder": 7,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-wo-8",
+    "category": "workout_types",
+    "name": "Powerlifting & Olympic Lifting",
+    "code": "powerlifting",
+    "description": "Calibrated steel plates, lifting platforms, chalk bowls, and specialty bars.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "icon": "Layers",
+    "sortOrder": 8,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-1",
+    "category": "plan_durations",
+    "name": "1 Day Trial Pass",
+    "code": "pass_1d",
+    "description": "Single day gym access voucher with full facility access.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "days": 1,
+      "type": "trial"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-2",
+    "category": "plan_durations",
+    "name": "1 Month Standard Pass",
+    "code": "pass_1m",
+    "description": "30-day regular gym membership pass.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "days": 30,
+      "type": "standard"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-3",
+    "category": "plan_durations",
+    "name": "3 Months Quarterly Pass",
+    "code": "pass_3m",
+    "description": "90-day discounted membership package.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "days": 90,
+      "type": "standard"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-4",
+    "category": "plan_durations",
+    "name": "6 Months Half-Yearly Pass",
+    "code": "pass_6m",
+    "description": "180-day seasonal fitness commitment plan.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "days": 180,
+      "type": "standard"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-5",
+    "category": "plan_durations",
+    "name": "1 Year Annual Gold Pass",
+    "code": "pass_1y",
+    "description": "365-day best value full annual membership.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "days": 365,
+      "type": "standard"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-6",
+    "category": "plan_durations",
+    "name": "Couple Membership Pass (1 Month)",
+    "code": "pass_couple_1m",
+    "description": "Joint 30-day membership for two partners.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": false,
+    "meta": {
+      "days": 30,
+      "type": "couple"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-7",
+    "category": "plan_durations",
+    "name": "Student Discount Pass (3 Months)",
+    "code": "pass_student_3m",
+    "description": "Subsidized 90-day plan requiring valid student photo ID.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 7,
+    "isActive": true,
+    "isSystem": false,
+    "meta": {
+      "days": 90,
+      "type": "student"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-pd-8",
+    "category": "plan_durations",
+    "name": "Weekend Warrior Pass (1 Month)",
+    "code": "pass_weekend_1m",
+    "description": "Saturday & Sunday only access for working professionals.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 8,
+    "isActive": true,
+    "isSystem": false,
+    "meta": {
+      "days": 30,
+      "type": "weekend"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-1",
+    "category": "localities",
+    "name": "Model Town, Ludhiana",
+    "code": "loc_model_town",
+    "description": "Premier residential and commercial hub in central-south Ludhiana.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141002",
+      "tier": "Tier 1"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-2",
+    "category": "localities",
+    "name": "Sarabha Nagar, Ludhiana",
+    "code": "loc_sarabha_nagar",
+    "description": "Upmarket locality known for Kip’s market and upscale gym clubs.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141001",
+      "tier": "Tier 1"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-3",
+    "category": "localities",
+    "name": "Civil Lines, Ludhiana",
+    "code": "loc_civil_lines",
+    "description": "Historic city center with prominent sports and health clubs.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141001",
+      "tier": "Tier 1"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-4",
+    "category": "localities",
+    "name": "BRS Nagar, Ludhiana",
+    "code": "loc_brs_nagar",
+    "description": "Bhai Randhir Singh Nagar with high concentration of strength gyms.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141012",
+      "tier": "Tier 2"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-5",
+    "category": "localities",
+    "name": "Ferozepur Road, Ludhiana",
+    "code": "loc_ferozepur_rd",
+    "description": "Major arterial road corridor hosting mega fitness centers and malls.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141012",
+      "tier": "Tier 1"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-6",
+    "category": "localities",
+    "name": "Pakhowal Road, Ludhiana",
+    "code": "loc_pakhowal_rd",
+    "description": "Rapidly growing residential avenue with modern CrossFit boxes.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141013",
+      "tier": "Tier 2"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-7",
+    "category": "localities",
+    "name": "South City, Ludhiana",
+    "code": "loc_south_city",
+    "description": "Luxury residential enclave along Sidhwan Canal.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 7,
+    "isActive": true,
+    "isSystem": false,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141008",
+      "tier": "Tier 1"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-loc-8",
+    "category": "localities",
+    "name": "Dugri Phase 1 & 2, Ludhiana",
+    "code": "loc_dugri",
+    "description": "Vibrant residential area with neighbourhood fitness centers.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 8,
+    "isActive": true,
+    "isSystem": false,
+    "meta": {
+      "city": "Ludhiana",
+      "pincode": "141013",
+      "tier": "Tier 2"
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-1",
+    "category": "trainer_certs",
+    "name": "ACE (American Council on Exercise) Personal Trainer",
+    "code": "cert_ace",
+    "description": "Gold-standard international NCCA-accredited fitness certification.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-2",
+    "category": "trainer_certs",
+    "name": "ACSM Certified Exercise Physiologist",
+    "code": "cert_acsm",
+    "description": "American College of Sports Medicine clinical & performance coaching.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-3",
+    "category": "trainer_certs",
+    "name": "ISSA Certified Strength & Conditioning Specialist",
+    "code": "cert_issa",
+    "description": "International Sports Sciences Association elite coaching credential.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-4",
+    "category": "trainer_certs",
+    "name": "Gold's Gym Fitness Institute (GGFI) Diploma",
+    "code": "cert_ggfi",
+    "description": "Premier Indian institute for certified personal fitness trainers.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-5",
+    "category": "trainer_certs",
+    "name": "K11 School of Fitness Sciences Master Trainer",
+    "code": "cert_k11",
+    "description": "SPEFL-SC accredited comprehensive fitness training diploma.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-6",
+    "category": "trainer_certs",
+    "name": "Certified Sports Nutritionist (CSN)",
+    "code": "cert_nutritionist",
+    "description": "Specialization in sports macronutrients, hydration, and supplements.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": false,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-tc-7",
+    "category": "trainer_certs",
+    "name": "CPR, AED & First Aid Certified",
+    "code": "cert_cpr_aed",
+    "description": "Red Cross / St. John Ambulance certified emergency medical response.",
+    "targetPanels": [
+      "partner",
+      "admin",
+      "mobile"
+    ],
+    "sortOrder": 7,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-rr-1",
+    "category": "refund_reasons",
+    "name": "Relocating / Moving away from gym locality",
+    "code": "reason_relocation",
+    "description": "Member shifted residence or job to a different neighborhood or city.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-rr-2",
+    "category": "refund_reasons",
+    "name": "Medical condition / Health physician advice",
+    "code": "reason_medical",
+    "description": "Injury, surgery, or medical professional advice restricting exercise.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-rr-3",
+    "category": "refund_reasons",
+    "name": "Gym equipment or hygiene standard issue",
+    "code": "reason_facility_issue",
+    "description": "Unsatisfactory cleanliness, AC breakdown, or broken equipment.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-rr-4",
+    "category": "refund_reasons",
+    "name": "Gym operating timings clash with work schedule",
+    "code": "reason_timing_clash",
+    "description": "Shift changes or restricted gym hours prevent regular attendance.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-rr-5",
+    "category": "refund_reasons",
+    "name": "Voucher expired before gym activation visit",
+    "code": "reason_expired_voucher",
+    "description": "Automated 100% refund for unredeemed vouchers reaching 30-day cutoff.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-rr-6",
+    "category": "refund_reasons",
+    "name": "Accidental duplicate payment / wrong plan selected",
+    "code": "reason_accidental_booking",
+    "description": "Double payment or error made during online checkout.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-sc-1",
+    "category": "support_categories",
+    "name": "Payment, UPI & Gateway Verification",
+    "code": "cat_payment_billing",
+    "description": "Deducted amounts, Razorpay order IDs, or pending payment status.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-sc-2",
+    "category": "support_categories",
+    "name": "QR Voucher Scan & Membership Activation",
+    "code": "cat_voucher_activation",
+    "description": "Voucher scanning issues at front desk or activation delays.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-sc-3",
+    "category": "support_categories",
+    "name": "Gym Partner Dispute or Facility Complaint",
+    "code": "cat_partner_dispute",
+    "description": "Behavioral disputes, trainer unavailability, or safety grievances.",
+    "targetPanels": [
+      "mobile",
+      "admin"
+    ],
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-sc-4",
+    "category": "support_categories",
+    "name": "Account, Phone Login & OTP Issues",
+    "code": "cat_auth_account",
+    "description": "Phone number changes, SMS OTP delivery, or profile updates.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-sc-5",
+    "category": "support_categories",
+    "name": "Route Payout, Bank Settlement & Hold Query",
+    "code": "cat_payout_settlement",
+    "description": "Gym partner inquiries about held balances or Route bank transfers.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-sc-6",
+    "category": "support_categories",
+    "name": "App Bug, Performance or Feature Feedback",
+    "code": "cat_app_feedback",
+    "description": "Technical app crashes, UI glitches, or suggestions for enhancement.",
+    "targetPanels": [
+      "mobile",
+      "partner",
+      "admin",
+      "web"
+    ],
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": true,
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-kd-1",
+    "category": "kyc_documents",
+    "name": "GST Registration Certificate (GSTIN)",
+    "code": "doc_gst",
+    "description": "Form GST REG-06 showing legal entity name and valid 15-digit GSTIN.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 1,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "mandatory": true,
+      "acceptedFormats": [
+        "pdf",
+        "jpg",
+        "png"
+      ]
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-kd-2",
+    "category": "kyc_documents",
+    "name": "Permanent Account Number (PAN Card)",
+    "code": "doc_pan",
+    "description": "PAN card of the registered proprietor, partnership firm, or company.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 2,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "mandatory": true,
+      "acceptedFormats": [
+        "pdf",
+        "jpg",
+        "png"
+      ]
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-kd-3",
+    "category": "kyc_documents",
+    "name": "Municipal Shop & Commercial Establishment License",
+    "code": "doc_trade_license",
+    "description": "Valid local municipal corporation trade license or Gumasta certificate.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 3,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "mandatory": true,
+      "acceptedFormats": [
+        "pdf",
+        "jpg",
+        "png"
+      ]
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-kd-4",
+    "category": "kyc_documents",
+    "name": "FSSAI Food Safety License (Cafe / Supplements)",
+    "code": "doc_fssai",
+    "description": "Mandatory if the gym serves protein shakes, juices, or food on premises.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 4,
+    "isActive": true,
+    "isSystem": false,
+    "meta": {
+      "mandatory": false,
+      "acceptedFormats": [
+        "pdf",
+        "jpg",
+        "png"
+      ]
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-kd-5",
+    "category": "kyc_documents",
+    "name": "Electricity / Commercial Utility Bill (< 3 months)",
+    "code": "doc_utility_bill",
+    "description": "Recent commercial power bill matching gym operating premise address.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 5,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "mandatory": true,
+      "acceptedFormats": [
+        "pdf",
+        "jpg",
+        "png"
+      ]
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  },
+  {
+    "id": "md-kd-6",
+    "category": "kyc_documents",
+    "name": "Cancelled Cheque / Bank Account Statement",
+    "code": "doc_cancelled_cheque",
+    "description": "Proof of bank IFSC and account number for Razorpay Route settlement.",
+    "targetPanels": [
+      "partner",
+      "admin"
+    ],
+    "sortOrder": 6,
+    "isActive": true,
+    "isSystem": true,
+    "meta": {
+      "mandatory": true,
+      "acceptedFormats": [
+        "pdf",
+        "jpg",
+        "png"
+      ]
+    },
+    "createdAt": "2026-10-01T00:00:00.000Z",
+    "updatedAt": "2026-10-01T00:00:00.000Z"
+  }
+]

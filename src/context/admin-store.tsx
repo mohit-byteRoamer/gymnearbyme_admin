@@ -38,6 +38,14 @@ import {
 } from '@/data/mock-data'
 import { adminLogin as adminLoginApi, refreshTokens as refreshTokensApi } from '@/features/auth'
 import { setTokenGetter, setTokenRefreshHandler, setOnAuthFailure, isApiError } from '@/lib/api'
+import {
+  fetchMasterDataApi,
+  createMasterItemApi,
+  updateMasterItemApi,
+  toggleMasterItemStatusApi,
+  deleteMasterItemApi,
+  resetMasterDataApi,
+} from '@/lib/master-data-api'
 
 interface AdminContextType {
   currentUser: StaffUser | null
@@ -280,6 +288,19 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.CONTENT_DOCUMENTS, JSON.stringify(contentDocuments))
   }, [contentDocuments])
+
+  // Initial fetch from backend API
+  useEffect(() => {
+    fetchMasterDataApi()
+      .then((items) => {
+        if (Array.isArray(items) && items.length > 0) {
+          setMasterData(items)
+        }
+      })
+      .catch(() => {
+        // Fallback to local storage / defaults
+      })
+  }, [])
 
   // Universal Audit Logger
   const logAudit = (
@@ -1107,6 +1128,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       newItem.id,
       `Created master option "${newItem.name}" under category "${newItem.category}"`
     )
+    // Synchronize to backend API
+    createMasterItemApi(item)
+      .then((created) => {
+        setMasterData((prev) => prev.map((m) => (m.id === newItem.id ? created : m)))
+      })
+      .catch(() => {})
   }
 
   const updateMasterItem = (id: string, updates: Partial<MasterDataItem>) => {
@@ -1125,6 +1152,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         return item
       })
     )
+    // Synchronize to backend API
+    updateMasterItemApi(id, updates).catch(() => {})
   }
 
   const toggleMasterItemStatus = (id: string) => {
@@ -1143,6 +1172,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         return item
       })
     )
+    // Synchronize to backend API
+    toggleMasterItemStatusApi(id).catch(() => {})
   }
 
   const deleteMasterItem = (id: string) => {
@@ -1156,6 +1187,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         `Deleted master option "${target.name}" (${target.code}) from ${target.category}`
       )
     }
+    // Synchronize to backend API
+    deleteMasterItemApi(id, true).catch(() => {})
   }
 
   const resetMasterData = () => {
@@ -1167,6 +1200,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       'all',
       'Restored master reference data to system canonical defaults'
     )
+    // Synchronize to backend API
+    resetMasterDataApi().catch(() => {})
   }
 
   // Content & Legal Documents Actions
