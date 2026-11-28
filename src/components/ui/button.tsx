@@ -7,15 +7,24 @@ export interface ButtonProps extends Omit<UIButtonProps, 'variant'> {
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ variant = 'secondary', className, children, ...props }, ref) => {
+  ({ variant, className, children, ...props }, ref) => {
+    let resolvedVariant = variant
+    if (!resolvedVariant) {
+      if (className && typeof className === 'string' && className.includes('bg-primary')) {
+        resolvedVariant = 'primary'
+      } else {
+        resolvedVariant = 'secondary'
+      }
+    }
+
     let uiVariant: 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost' = 'secondary'
-    if (variant === 'primary' || variant === 'default') {
+    if (resolvedVariant === 'primary' || resolvedVariant === 'default') {
       uiVariant = 'primary'
-    } else if (variant === 'destructive' || variant === 'danger') {
+    } else if (resolvedVariant === 'destructive' || resolvedVariant === 'danger') {
       uiVariant = 'danger'
-    } else if (variant === 'outline') {
+    } else if (resolvedVariant === 'outline') {
       uiVariant = 'outline'
-    } else if (variant === 'ghost') {
+    } else if (resolvedVariant === 'ghost') {
       uiVariant = 'ghost'
     } else {
       uiVariant = 'secondary'

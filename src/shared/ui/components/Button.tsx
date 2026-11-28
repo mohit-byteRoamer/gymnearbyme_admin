@@ -36,13 +36,18 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       icon: 'w-10 h-10 p-2 max-md:w-11 max-md:h-11',
     }[size]
 
+    const effectiveVariant =
+      variant === 'secondary' && className && typeof className === 'string' && className.includes('bg-primary')
+        ? 'primary'
+        : variant
+
     const variantClasses = {
-      primary: 'bg-primary text-white hover:bg-primaryDark border border-transparent shadow-subtle',
+      primary: 'bg-primary text-white hover:bg-primaryDark hover:text-white border border-transparent shadow-subtle',
       secondary: 'bg-surface text-text border border-border hover:bg-background shadow-subtle',
       outline: 'bg-surface text-text border border-border hover:bg-background shadow-subtle',
       danger: 'bg-surface text-dangerText border border-dangerText/30 hover:bg-dangerBg',
       ghost: 'bg-transparent text-textMuted hover:bg-background hover:text-text border border-transparent',
-    }[variant]
+    }[effectiveVariant]
 
     return (
       <button

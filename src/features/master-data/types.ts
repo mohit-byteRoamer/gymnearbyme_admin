@@ -95,14 +95,12 @@ export const masterDataFormSchema = z.object({
   code: z
     .string()
     .trim()
-    .min(2, 'System code must be at least 2 characters')
     .max(50, 'System code cannot exceed 50 characters')
-    .regex(
-      /^[a-z0-9]+(?:_[a-z0-9]+)*$/,
-      'Code must be lowercase snake_case (e.g. option_key)'
+    .refine(
+      (val) => !val || (val.length >= 2 && /^[a-z0-9]+(?:_[a-z0-9]+)*$/.test(val)),
+      'Code must be lowercase snake_case with 2-50 characters (e.g. option_key) or left empty to auto-generate'
     )
-    .optional()
-    .or(z.literal('')),
+    .optional(),
   description: z
     .string()
     .trim()

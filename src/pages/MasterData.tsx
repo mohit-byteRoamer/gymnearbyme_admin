@@ -190,9 +190,8 @@ export function MasterDataPage() {
           id: editingItem.id,
           input: {
             category: data.category,
-            name: data.name,
-            code: data.code || editingItem.code,
-            description: data.description || '',
+            name: data.name.trim(),
+            description: data.description?.trim() || '',
             sortOrder: data.sortOrder,
             isActive: data.isActive,
           },
@@ -205,9 +204,8 @@ export function MasterDataPage() {
       } else {
         await createOptionMutation.mutateAsync({
           category: data.category,
-          name: data.name,
-          code: data.code || undefined,
-          description: data.description || '',
+          name: data.name.trim(),
+          description: data.description?.trim() || '',
           targetPanels: ['mobile', 'partner', 'admin', 'web'],
           sortOrder: data.sortOrder,
           isActive: data.isActive,
@@ -355,9 +353,10 @@ export function MasterDataPage() {
           </Button>
 
           <Button
+            variant="primary"
             onClick={() => openAddModal()}
             size="sm"
-            className="flex items-center gap-1.5 bg-primary hover:bg-primaryHover text-white font-medium shadow-sm"
+            className="flex items-center gap-1.5 font-medium shadow-sm"
           >
             <Plus className="h-4 w-4" />
             Add Master Option
@@ -431,9 +430,10 @@ export function MasterDataPage() {
 
             <div className="flex items-center gap-2 shrink-0">
               <Button
+                variant="primary"
                 onClick={() => openAddModal(currentCategoryMeta ? currentCategoryMeta.key : undefined)}
                 size="sm"
-                className="flex items-center gap-1.5 bg-primary hover:bg-primaryHover text-white font-medium shadow-sm"
+                className="flex items-center gap-1.5 font-medium shadow-sm"
               >
                 <Plus className="h-4 w-4" />
                 Add {currentSingularName}
@@ -634,7 +634,7 @@ export function MasterDataPage() {
               {editingItem ? 'Edit Master Option' : `Add New ${currentSingularName}`}
             </DialogTitle>
             <DialogDescription>
-              Enter the option label and identifier key for this dropdown value.
+              Enter the option details for this dropdown value.
             </DialogDescription>
           </DialogHeader>
 
@@ -684,7 +684,7 @@ export function MasterDataPage() {
               </div>
             )}
 
-            {/* Option Label / Name (min 2, max 60, regex) */}
+            {/* Option Name (min 2, max 60, regex) */}
             <div className="space-y-1">
               <label
                 className={clsx(
@@ -692,13 +692,13 @@ export function MasterDataPage() {
                   errors.name ? 'text-red-600' : 'text-text'
                 )}
               >
-                Option Label / Name
+                Option Name
               </label>
               <Input
                 {...register('name')}
                 type="text"
                 error={Boolean(errors.name)}
-                placeholder="e.g. Option Name"
+                placeholder="e.g. Hydrotherapy Spa"
                 autoFocus
               />
               {errors.name ? (
@@ -727,7 +727,7 @@ export function MasterDataPage() {
                 {...register('description')}
                 type="text"
                 error={Boolean(errors.description)}
-                placeholder="Short explanation or helper text (max 300 characters)..."
+                placeholder="e.g. Heated hydro-massage recovery jet pools."
               />
               {errors.description && (
                 <p className="text-xs text-red-600 mt-1.5 flex items-center gap-1.5 font-medium">
@@ -760,9 +760,10 @@ export function MasterDataPage() {
               </Button>
               <Button
                 type="submit"
+                variant="primary"
                 size="sm"
                 disabled={createOptionMutation.isPending || updateOptionMutation.isPending || isSubmitting}
-                className="bg-primary text-white flex items-center gap-1.5"
+                className="flex items-center gap-1.5"
               >
                 {(createOptionMutation.isPending || updateOptionMutation.isPending || isSubmitting) && (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -830,10 +831,11 @@ export function MasterDataPage() {
               Cancel
             </Button>
             <Button
+              variant="primary"
               size="sm"
               disabled={resetDefaultsMutation.isPending}
               onClick={() => void handleResetDefaults()}
-              className="bg-primary text-white flex items-center gap-1.5"
+              className="flex items-center gap-1.5"
             >
               {resetDefaultsMutation.isPending && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               Reset to Defaults

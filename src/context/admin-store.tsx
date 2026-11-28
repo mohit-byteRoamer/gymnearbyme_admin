@@ -288,19 +288,6 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem(STORAGE_KEYS.CONTENT_DOCUMENTS, JSON.stringify(contentDocuments))
   }, [contentDocuments])
 
-  // Initial fetch from backend API
-  useEffect(() => {
-    fetchMasterDataApi()
-      .then((items) => {
-        if (Array.isArray(items) && items.length > 0) {
-          setMasterData(items)
-        }
-      })
-      .catch(() => {
-        // Fallback to local storage / defaults
-      })
-  }, [])
-
   // Universal Audit Logger
   const logAudit = (
     action: string,

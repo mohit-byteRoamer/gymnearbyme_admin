@@ -129,21 +129,28 @@ describe('Master Data Feature & Production API Layer', () => {
       }
     })
 
-    it('validates creation payload for POST /api/v1/master-data', () => {
-      const validPayload = {
+    it('validates creation payload for POST /api/v1/master-data (both with code and without code)', () => {
+      const validPayloadWithCode = {
         category: 'amenities',
         name: 'Hydrotherapy Spa',
         code: 'hydrotherapy_spa',
         description: 'Heated hydro-massage pools',
       }
+      const parsedWithCode = createMasterDataInputSchema.safeParse(validPayloadWithCode)
+      assert.strictEqual(parsedWithCode.success, true)
 
-      const parsed = createMasterDataInputSchema.safeParse(validPayload)
-      assert.strictEqual(parsed.success, true)
+      // When code is omitted, backend auto-generates it from name
+      const validPayloadWithoutCode = {
+        category: 'amenities',
+        name: 'Hydrotherapy Spa',
+        description: 'Heated hydro-massage recovery jet pools.',
+      }
+      const parsedWithoutCode = createMasterDataInputSchema.safeParse(validPayloadWithoutCode)
+      assert.strictEqual(parsedWithoutCode.success, true)
 
       const invalidPayload = {
         category: 'unknown_cat',
         name: '',
-        code: '',
       }
       const invalidParsed = createMasterDataInputSchema.safeParse(invalidPayload)
       assert.strictEqual(invalidParsed.success, false)
@@ -164,8 +171,25 @@ describe('Master Data Feature & Production API Layer', () => {
     })
 
     describe('React Hook Form Validation Rules (min, max, regex)', () => {
-      it('validates a correct form input', () => {
-        const validForm = {
+      it('validates form input matching the exact API payload (category, name, description)', () => {
+        const apiPayloadForm = {
+          category: 'amenities',
+          name: 'Hydrotherapy Spa',
+          description: 'Heated hydro-massage recovery jet pools.',
+          isActive: true,
+          sortOrder: 1,
+        }
+        const parsed = masterDataFormSchema.safeParse(apiPayloadForm)
+        assert.strictEqual(parsed.success, true)
+        if (parsed.success) {
+          assert.strictEqual(parsed.data.name, 'Hydrotherapy Spa')
+          assert.strictEqual(parsed.data.description, 'Heated hydro-massage recovery jet pools.')
+          assert.strictEqual(parsed.data.code, undefined)
+        }
+      })
+
+      it('validates a correct form input with optional code (both omitted and specified)', () => {
+        const validFormWithCode = {
           category: 'amenities',
           name: 'Hydrotherapy Spa & Sauna',
           code: 'hydrotherapy_spa_sauna',
@@ -173,11 +197,22 @@ describe('Master Data Feature & Production API Layer', () => {
           isActive: true,
           sortOrder: 1,
         }
-        const parsed = masterDataFormSchema.safeParse(validForm)
-        assert.strictEqual(parsed.success, true)
+        const parsedWithCode = masterDataFormSchema.safeParse(validFormWithCode)
+        assert.strictEqual(parsedWithCode.success, true)
+
+        const validFormWithoutCode = {
+          category: 'amenities',
+          name: 'Hydrotherapy Spa & Sauna',
+          code: '',
+          description: 'Heated hydro-massage recovery jet pools and cedar dry sauna.',
+          isActive: true,
+          sortOrder: 1,
+        }
+        const parsedWithoutCode = masterDataFormSchema.safeParse(validFormWithoutCode)
+        assert.strictEqual(parsedWithoutCode.success, true)
       })
 
-      it('enforces min length constraints (min 2 chars for name and code)', () => {
+      it('enforces min length constraints (min 2 chars for name, 2-50 for non-empty code)', () => {
         const shortName = {
           category: 'amenities',
           name: 'A',
@@ -203,7 +238,7 @@ describe('Master Data Feature & Production API Layer', () => {
         assert.strictEqual(parsedCode.success, false)
         if (!parsedCode.success) {
           const codeError = parsedCode.error.issues.find((i) => i.path[0] === 'code')
-          assert.ok(codeError?.message.includes('at least 2 characters'))
+          assert.ok(codeError?.message.includes('2-50 characters'))
         }
       })
 
